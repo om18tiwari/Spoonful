@@ -10,7 +10,12 @@ async function request(path, { method = "GET", body } = {}) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await res.json().catch(() => ({}));
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error("Server returned an invalid response");
+  }
   if (!res.ok) throw new Error(data.message || "Something went wrong");
   return data;
 }

@@ -87,7 +87,7 @@ export default function Home() {
           </select>
         </div>
 
-        {error && <div className="alert">⚠️ {error} — is the API server running?</div>}
+        {error && <div className="alert">⚠️ {error}</div>}
 
         {loading ? (
           <div className="grid">
@@ -95,7 +95,7 @@ export default function Home() {
               <div key={i} className="card skeleton" />
             ))}
           </div>
-        ) : recipes.length === 0 && !error ? (
+        ) : error ? null : recipes.length === 0 ? (
           <div className="empty">
             <div className="empty-emoji">🍽️</div>
             <h3>No recipes found</h3>
